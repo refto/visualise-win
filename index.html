@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>visualise.winning</title>
+<meta name="claude:search" content="Landing page for visualise.winning, an iPhone app that turns a finished workout into an animated Instagram Story overlay. A dark, night-city site with a live heat-map background that follows the pointer, four animated looks (Heat Bloom, Cybersigil, CRT, Hero Entrance), a hands-on editor where you drag stats and chrome sigils onto a Story, and a grid of ten activity types. Feels like a sports brand launch page or an app store hero.">
+<meta name="description" content="Turn your run, ride, swim or lift into an animated Instagram Story. Four looks, your real stats, drag anything anywhere.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Crect width='240' height='240' rx='52' fill='%230C0C0D'/%3E%3Cg transform='translate(10 0)'%3E%3Cpath d='M86 16Q95 111 134 120Q95 129 86 196Q77 129 38 120Q77 111 86 16Z' fill='%23FF8A00' fill-opacity='.18'/%3E%3Cpath d='M118 16Q127 111 166 120Q127 129 118 196Q109 129 70 120Q109 111 118 16Z' fill='%23FF8A00' fill-opacity='.4'/%3E%3Cpath d='M154 16Q163 111 202 120Q163 129 154 196Q145 129 106 120Q145 111 154 16Z' fill='%23EFECE4'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--asphalt:#0C0C0D;--concrete:#262628;--flash:#EFECE4;--sodium:#FF8A00;--tail:#E8432E;--cobalt:#4B6BFF;--chrome:#A9ADB4;--edge:rgba(239,236,228,.14);--gut:max(5vw,16px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--asphalt);color:var(--flash);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.02;margin:0;text-transform:uppercase;letter-spacing:.005em}
+h2{font-size:clamp(40px,7vw,96px)}
+p{margin:0}a{color:inherit}img{max-width:100%;display:block}
+.band{padding:clamp(64px,9vw,140px) var(--gut);position:relative}
+.wrap{max-width:1240px;margin:0 auto}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:800}
+.lede{font-size:clamp(17px,1.6vw,21px);color:#cfccc4;max-width:34em}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:0 26px;border:0;cursor:pointer;font:400 20px/1 Anton,Impact,sans-serif;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;color:var(--asphalt);background:var(--sodium);box-shadow:5px 5px 0 var(--cobalt),0 0 40px rgba(232,67,46,.45);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.btn:hover{box-shadow:8px 8px 0 var(--cobalt),0 0 70px rgba(232,67,46,.75)}
+.btn.ghost{background:transparent;color:var(--flash);box-shadow:inset 0 0 0 2px var(--flash)}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--sodium);outline-offset:4px}
+.grain{position:fixed;inset:-50%;pointer-events:none;z-index:60;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-4%)}60%{transform:translate(-4%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<style>
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--tail),var(--sodium));z-index:80;box-shadow:0 0 12px var(--tail)}
+nav{position:fixed;top:0;left:0;right:0;z-index:70;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px var(--gut);transition:background .3s,backdrop-filter .3s}
+nav.solid{background:rgba(12,12,13,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--edge)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 19px/1 Archivo,sans-serif;font-stretch:112%;letter-spacing:-.01em}
+.logo svg{width:44px;height:44px;filter:drop-shadow(0 0 10px rgba(232,67,46,.8)) drop-shadow(3px 3px 0 var(--cobalt))}
+nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;font-weight:600;font-size:15px;color:#cfccc4;padding:12px 0;transition:color .2s}
+nav ul a:hover{color:var(--sodium)}
+nav .btn{min-height:44px;padding:0 18px;font-size:16px}
+@media(max-width:820px){nav ul{display:none}}
+</style>
+<div id="bar"></div>
+<nav id="nav">
+<a class="logo" href="#top" aria-label="visualise.winning home"><svg viewBox="30 10 180 192" aria-hidden="true"><path d="M86 16Q95.4 110.6 134 120Q95.4 129.4 86 196Q76.6 129.4 38 120Q76.6 110.6 86 16Z" fill="#FF8A00" fill-opacity=".18"/><path d="M118 16Q127.4 110.6 166 120Q127.4 129.4 118 196Q108.6 129.4 70 120Q108.6 110.6 118 16Z" fill="#FF8A00" fill-opacity=".4"/><path d="M154 16Q163.4 110.6 202 120Q163.4 129.4 154 196Q144.6 129.4 106 120Q144.6 110.6 154 16Z" fill="#EFECE4"/></svg><span>visualise.winning</span></a>
+<ul><li><a href="#looks">Looks</a></li><li><a href="#editor">Editor</a></li><li><a href="#activities">Activities</a></li><li><a href="#how">How it works</a></li></ul>
+<a class="btn mag" href="#get">Get the app</a>
+</nav>
+
+<style>
+#top{position:relative;min-height:100svh;display:grid;align-items:center;overflow:hidden;padding:110px var(--gut) 60px}
+#heat{position:absolute;inset:0;width:100%;height:100%;display:block;background:radial-gradient(60% 60% at 70% 40%,#3a1208,var(--asphalt) 70%)}
+#top::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,12,13,0) 55%,var(--asphalt));pointer-events:none}
+.hero{position:relative;z-index:2;max-width:1240px;margin:0 auto;width:100%;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,64px);align-items:center}
+.word{font:900 clamp(40px,6.1vw,96px)/.9 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.045em;text-transform:lowercase;margin:0 0 26px;text-shadow:0 0 34px rgba(232,67,46,.55),4px 4px 0 var(--cobalt)}
+.word .g{display:inline-block;white-space:nowrap}
+.word span span,.word .g span{display:inline-block;opacity:0;transform:translateY(.6em) rotate(6deg);animation:rise .9s cubic-bezier(.2,.9,.2,1) forwards}
+.word .dot{color:var(--sodium)}
+@keyframes rise{to{opacity:1;transform:none}}
+.hero h1{font-size:clamp(26px,3vw,42px);margin-bottom:18px;max-width:18em}
+.cta{display:flex;flex-wrap:wrap;gap:18px;margin-top:34px;align-items:center}
+.soon{font-size:14px;color:var(--chrome)}
+.phone{justify-self:center;position:relative;width:min(330px,78vw);aspect-ratio:9/19.3;border-radius:52px;padding:12px;background:linear-gradient(145deg,#3a3a3e,#111 40%,#2a2a2d);box-shadow:0 0 0 1px #4a4a4e,0 40px 90px rgba(0,0,0,.7),0 0 120px rgba(232,67,46,.35);transform-style:preserve-3d;will-change:transform}
+.screen{position:relative;width:100%;height:100%;border-radius:41px;overflow:hidden;background:#0a0a0b}
+.story{position:absolute;inset:0;background:radial-gradient(120% 70% at 30% 20%,#ff7a2f33,transparent 60%),linear-gradient(170deg,#1c2a4a,#0d0f16 55%,#26120c);}
+.story .city{position:absolute;inset:auto 0 0;height:46%;background:repeating-linear-gradient(90deg,#0b0c10 0 18px,#11131a 18px 30px,#0b0c10 30px 54px,#151821 54px 61px);clip-path:polygon(0 40%,8% 40%,8% 20%,17% 20%,17% 46%,26% 46%,26% 6%,33% 6%,33% 30%,44% 30%,44% 14%,52% 14%,52% 38%,63% 38%,63% 0,70% 0,70% 28%,82% 28%,82% 18%,91% 18%,91% 44%,100% 44%,100% 100%,0 100%)}
+.story .win{position:absolute;inset:auto 0 0;height:46%;background-image:radial-gradient(#ffb15c 1px,transparent 1.6px);background-size:11px 13px;opacity:.5;mask:linear-gradient(transparent 20%,#000);-webkit-mask:linear-gradient(transparent 20%,#000)}
+.story>img{position:absolute;left:50%;top:44%;width:74%;transform:translate(-50%,-50%);transition:opacity .5s;filter:drop-shadow(0 6px 18px rgba(0,0,0,.6))}
+.story>img.full{width:100%;height:100%;top:0;left:0;transform:none;object-fit:cover;filter:none}
+.notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:34%;height:26px;border-radius:20px;background:#000;z-index:200;pointer-events:none}
+.storybar{position:absolute;top:44px;left:14px;right:14px;display:flex;gap:4px;z-index:3}
+.storybar,.lookname{z-index:150}
+.storybar i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden}
+.storybar i b{display:block;height:100%;width:0;background:#fff}
+.lookname{position:absolute;left:16px;bottom:22px;z-index:3;font:400 22px/1 Anton,sans-serif;letter-spacing:.04em;background:var(--sodium);color:var(--asphalt);padding:5px 9px;box-shadow:3px 3px 0 var(--cobalt)}
+.scrolly{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:2;font-size:13px;color:var(--chrome);display:flex;flex-direction:column;align-items:center;gap:8px}
+.scrolly i{width:2px;height:38px;background:linear-gradient(var(--sodium),transparent);animation:drip 1.6s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(max-width:900px){.word{font-size:clamp(40px,13.5vw,96px)}.hero{grid-template-columns:minmax(0,1fr)}.phone{width:min(290px,72vw)}.scrolly{display:none}}
+</style>
+<header id="top">
+<canvas id="heat" aria-hidden="true"></canvas>
+<div class="hero">
+<div>
+<p class="word" aria-label="visualise.winning" id="word">visualise.winning</p>
+<h1>Your workout, turned into a Story people stop scrolling for.</h1>
+<p class="lede">Finish a run, ride, swim or lift. Pick a look. Your real stats come to life as an animated Instagram Story: glowing, chrome, old-TV or anime. Drag every piece anywhere.</p>
+<div class="cta"><a class="btn mag" href="#get">Get the app <span aria-hidden="true">→</span></a><a class="btn ghost mag" href="#looks">See the looks</a></div>
+<p class="soon" style="margin-top:16px">For iPhone. Coming soon to the App Store.</p>
+</div>
+<div class="phone" id="phone" aria-label="Phone showing an animated Story overlay">
+<div class="screen"><div class="notch"></div>
+<div class="story"><div class="city"></div><div class="win"></div><img id="storyimg" src="a/sticker-heat-bloom.webp" alt="Heat Bloom overlay of a 25 km run: 25.00 km, 4:47 per km, 1h 59m, with the route"></div>
+<div class="storybar"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+<span class="lookname" id="lookname">Heat Bloom</span>
+</div></div>
+</div>
+<div class="scrolly"><span>Scroll</span><i></i></div>
+</header>
+
+<style>
+.marq{background:var(--sodium);color:var(--asphalt);overflow:hidden;transform:rotate(-2deg) scale(1.04);margin:-10px 0 0;position:relative;z-index:3;box-shadow:0 10px 0 var(--cobalt)}
+.marq div{display:flex;gap:18px;width:max-content;padding:14px 0;animation:marq 38s linear infinite}
+.marq span{font:400 clamp(24px,3vw,40px)/1 Anton,sans-serif;letter-spacing:.03em;white-space:nowrap;display:flex;align-items:center;gap:18px}
+.marq span::after{content:"";width:14px;height:14px;background:var(--asphalt);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+@keyframes marq{to{transform:translateX(-50%)}}
+</style>
+<div class="marq" aria-hidden="true"><div id="marq"></div></div>
+
+<style>
+#looks h2{margin-bottom:18px}
+.lgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:54px;perspective:1200px}
+.look{position:relative;background:var(--concrete);border:1px solid var(--edge);display:flex;flex-direction:column;transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;will-change:transform}
+.look:hover{box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 60px var(--glow,rgba(232,67,46,.35))}
+.look .art{position:relative;aspect-ratio:4/5;background:#0c0c0d;overflow:hidden}
+.look .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.look .art img.fit{object-fit:contain}
+.look .shine{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.18),transparent 45%);mix-blend-mode:screen}
+.look .info{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.look h3{font-size:30px}
+.look p{font-size:15px;color:#c3c0b8}
+.sw{display:flex;gap:6px;margin-top:auto;padding-top:10px}
+.sw button{flex:1;height:30px;border:2px solid var(--asphalt);cursor:pointer;outline:2px solid transparent;outline-offset:2px;transition:outline-color .2s,transform .2s}
+.sw button[aria-pressed=true]{outline-color:var(--flash)}
+.sw button:hover{transform:translateY(-3px)}
+.chipline{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:10px}
+.chipline span{font-size:12px;padding:4px 8px;border:1px solid var(--edge);color:var(--chrome)}
+@media(max-width:1000px){.lgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.lgrid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:calc(-1 * var(--gut));padding:0 var(--gut) 10px}.look{flex:0 0 82%;scroll-snap-align:center}}
+</style>
+<section class="band" id="looks">
+<div class="wrap">
+<h2>Pick a look.</h2>
+<p class="lede">Four styles, each one animated for at least ten seconds. Every look works for every workout and uses the same rule: your three key stats first, then the route.</p>
+<div class="lgrid">
+<article class="look tilt" style="--glow:rgba(255,138,0,.45)"><div class="art"><img src="a/look-heat-bloom.webp" alt="Heat Bloom: a thermal glow drifting across 25.00 KM, 4:47 /KM and 1h 59m" class="fit" loading="lazy"></div><div class="shine"></div>
+<div class="info"><h3>Heat Bloom</h3><p>Your numbers glow like a thermal camera, hottest where you worked hardest, with the route traced in heat.</p><div class="chipline"><span>Thermal</span><span>Route trace</span></div></div></article>
+<article class="look tilt" style="--glow:rgba(75,107,255,.5)"><div class="art"><img src="a/look-cybersigil.webp" alt="Cybersigil: chrome blackletter stats 25.00 KM, 4:47 /KM, 1h 59m with a 3D chrome route" class="fit" loading="lazy"><img src="a/sigil-spear.webp" alt="" style="width:34%;height:auto;left:-6%;top:auto;bottom:-4%;inset:auto auto -4% -6%"></div><div class="shine"></div>
+<div class="info"><h3>Cybersigil</h3><p>Real 3D chrome stats with spinning sigils you add as stickers: Spear, Halo, Fork and Moon.</p><div class="chipline"><span>3D chrome</span><span>4 sigils</span></div></div></article>
+<article class="look tilt" style="--glow:rgba(90,255,130,.35)" id="crtcard"><div class="art"><img id="crtimg" src="a/look-crt-full-colour.webp" alt="CRT: stats and route on an old box TV, full colour" loading="lazy"></div><div class="shine"></div>
+<div class="info"><h3>CRT</h3><p>Red, green and blue phosphor dots, rolling scan lines and a tracking wobble. Pick your screen.</p><div class="sw" id="crtsw"></div></div></article>
+<article class="look tilt" style="--glow:rgba(232,67,46,.5)"><div class="art"><img src="a/look-hero-entrance.webp" alt="Hero Entrance: each stat slams in on a red brush slash, anime title card style" loading="lazy"></div><div class="shine"></div>
+<div class="info"><h3>Hero Entrance</h3><p>A hand-drawn anime title card. Every stat smashes in on its own beat, with flash frames and film grain.</p><div class="chipline"><span>On twos</span><span>Film grain</span></div></div></article>
+</div>
+</div>
+</section>
+
+<style>
+#editor{background:linear-gradient(180deg,var(--asphalt),#141416 40%,var(--asphalt))}
+.ed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.ed .phone{width:min(340px,82vw);cursor:default}
+#canvas{position:absolute;inset:0;touch-action:none}
+.dr{position:absolute;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;transition:filter .2s}
+.dr:active{cursor:grabbing}
+.dr.on{filter:drop-shadow(0 0 0 2px #fff)}
+.dr.grab{outline:2px dashed rgba(255,255,255,.7);outline-offset:4px}
+.dr img{width:100%;pointer-events:none}
+.stats{width:56%;left:22%;top:14%}
+.ctrl h3{font-size:22px;margin:30px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:48px;padding:0 16px;border:2px solid var(--flash);background:transparent;color:var(--flash);font:400 18px/1 Anton,sans-serif;letter-spacing:.04em;cursor:pointer;display:flex;align-items:center;gap:10px;transition:background .2s,color .2s,transform .2s}
+.chips button:hover{transform:translateY(-2px)}
+.chips button[aria-pressed=true]{background:var(--flash);color:var(--asphalt)}
+.chips img{width:32px;height:32px;object-fit:contain;background:#000}
+.hint{font-size:14px;color:var(--chrome);margin-top:18px}
+@media(max-width:900px){.ed{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="editor">
+<div class="wrap ed">
+<div class="phone" id="edphone"><div class="screen"><div class="notch"></div>
+<div class="story" id="canvas"><div class="city"></div><div class="win"></div>
+<div class="dr stats" id="d-stats" data-k="stats"><img src="a/sticker-cybersigil.webp" alt="Chrome stats: 25.00 KM, 4:47 per km, 1h 59m and the route"></div>
+</div></div></div>
+<div class="ctrl">
+<h2>Drag anything, anywhere.</h2>
+<p class="lede" style="margin-top:18px">Choose a photo or video, tap Stats, then add your style's extras. Every piece is its own sticker. Try it: drag the stats, then drop sigils on the screen.</p>
+<h3>Cybersigil extras</h3>
+<div class="chips" id="tray"></div>
+<h3>Stats to show</h3>
+<div class="chips" id="statchips"></div>
+<p class="hint">In the app every look starts with distance, pace and time. Add heart rate or the route with a tap, and the route only appears when your workout has GPS.</p>
+</div>
+</div>
+</section>
+
+<style>
+#activities h2{margin-bottom:18px}
+.boxes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:50px}
+.box{position:relative;aspect-ratio:1;background:var(--flash);color:var(--asphalt);border:3px solid var(--asphalt);padding:14px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s;background-image:linear-gradient(rgba(12,12,13,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(12,12,13,.07) 1px,transparent 1px);background-size:16px 16px}
+.box:hover{transform:translateY(-8px) rotate(-1.5deg);box-shadow:6px 6px 0 var(--ink2,var(--sodium))}
+.box .stamp{align-self:flex-start;font:400 16px/1 Anton,sans-serif;letter-spacing:.06em;padding:4px 8px;color:var(--asphalt)}
+.box .big{font:400 clamp(30px,3.6vw,52px)/.9 Anton,sans-serif}
+.box .big small{font-size:.38em}
+.box .rows{font:800 11px/1.5 "JetBrains Mono",monospace;opacity:0;transform:translateY(8px);transition:.3s}
+.box:hover .rows,.box:focus-within .rows{opacity:1;transform:none}
+@media(max-width:900px){.boxes{grid-template-columns:repeat(2,minmax(0,1fr))}.box .rows{opacity:1;transform:none}}
+</style>
+<section class="band" id="activities">
+<div class="wrap">
+<h2>Every workout, one rule.</h2>
+<p class="lede">Ten activities to start, each with its own stamp colour. Distance workouts lead with distance, pace and time. Everything else leads with time, heart rate and calories. If a stat is missing, the next one moves up.</p>
+<div class="boxes" id="boxes"></div>
+<p class="hint" style="margin-top:16px">Sample numbers shown.</p>
+</div>
+</section>
+
+<style>
+#how{background:var(--flash);color:var(--asphalt)}
+#how .lede{color:#3a3a3c}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:56px;counter-reset:s}
+.step{border-top:6px solid var(--asphalt);padding-top:20px}
+.step b{display:block;font:400 clamp(80px,11vw,170px)/.8 Anton,sans-serif;color:var(--sodium);text-shadow:4px 4px 0 var(--cobalt);margin-bottom:14px}
+.step h3{font-size:30px;margin-bottom:8px}
+.step p{color:#3a3a3c}
+@media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="how">
+<div class="wrap">
+<h2>Finish. Pick. Post.</h2>
+<p class="lede" style="margin-top:18px">Connect Apple Health or Strava once. After that, every workout shows up in your history, ready to share.</p>
+<div class="steps">
+<div class="step"><b>1</b><h3>Finish a workout</h3><p>It appears as a box in your history, stamped with its type: run, ride, swim, strength and more.</p></div>
+<div class="step"><b>2</b><h3>Pick a look</h3><p>Heat Bloom, Cybersigil, CRT or Hero Entrance. Choose which stats show and whether to include the route.</p></div>
+<div class="step"><b>3</b><h3>Share to Stories</h3><p>Drop it on a photo or video, drag the pieces where you want, and send it straight to Instagram Stories.</p></div>
+</div>
+</div>
+</section>
+
+<style>
+#get{min-height:90svh;display:grid;place-items:center;text-align:center;overflow:hidden}
+#get .glow{position:absolute;inset:0;background:radial-gradient(40% 50% at 50% 55%,rgba(232,67,46,.55),transparent 70%),radial-gradient(70% 60% at 50% 100%,rgba(255,138,0,.3),transparent 70%);animation:breathe 4s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.6;transform:scale(1.06)}}
+#get .star{width:clamp(120px,18vw,220px);margin:0 auto 26px;filter:drop-shadow(0 0 40px rgba(232,67,46,.95)) drop-shadow(8px 8px 0 var(--cobalt));animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-14px) rotate(-3deg)}}
+#get h2{font-size:clamp(52px,11vw,170px)}
+.store{display:inline-flex;align-items:center;gap:14px;min-height:64px;padding:0 26px;background:var(--flash);color:var(--asphalt);text-decoration:none;margin-top:36px;box-shadow:6px 6px 0 var(--cobalt),0 0 60px rgba(232,67,46,.6)}
+.store svg{width:30px;height:30px}
+.store span{display:flex;flex-direction:column;text-align:left;font:600 13px/1.2 Archivo,sans-serif}
+.store strong{font:400 24px/1 Anton,sans-serif;letter-spacing:.03em}
+</style>
+<section class="band" id="get">
+<div class="glow" aria-hidden="true"></div>
+<div style="position:relative">
+<svg class="star" viewBox="30 10 180 192" aria-hidden="true"><path d="M86 16Q95.4 110.6 134 120Q95.4 129.4 86 196Q76.6 129.4 38 120Q76.6 110.6 86 16Z" fill="#FF8A00" fill-opacity=".18"/><path d="M118 16Q127.4 110.6 166 120Q127.4 129.4 118 196Q108.6 129.4 70 120Q108.6 110.6 118 16Z" fill="#FF8A00" fill-opacity=".4"/><path d="M154 16Q163.4 110.6 202 120Q163.4 129.4 154 196Q144.6 129.4 106 120Q144.6 110.6 154 16Z" fill="#EFECE4"/></svg>
+<h2>Post the win.</h2>
+<p class="lede" style="margin:20px auto 0">visualise.winning is coming to iPhone. The app is with Apple for review now.</p>
+<a class="store mag" href="#get" aria-label="App Store, coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg><span>Coming soon on the<strong>App Store</strong></span></a>
+</div>
+</section>
+
+<style>
+footer{border-top:1px solid var(--edge);padding:34px var(--gut);display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center;font-size:14px;color:var(--chrome)}
+footer .logo{color:var(--flash)}
+footer .keys{font-size:13px}
+kbd{font:800 12px "JetBrains Mono",monospace;border:1px solid var(--edge);padding:2px 6px}
+body.crt::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(255,0,0,.06) 0 1px,rgba(0,255,0,.05) 1px 2px,rgba(0,0,255,.06) 2px 3px);box-shadow:inset 0 0 160px rgba(0,0,0,.9)}
+#cur{position:fixed;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--sodium);pointer-events:none;z-index:95;mix-blend-mode:screen;box-shadow:0 0 22px 6px rgba(232,67,46,.7);transition:width .2s,height .2s,margin .2s;display:none}
+#cur.big{width:54px;height:54px;margin:-27px 0 0 -27px;background:rgba(255,138,0,.25)}
+@media(hover:hover) and (pointer:fine){#cur{display:block}}
+</style>
+<footer>
+<a class="logo" href="#top"><svg viewBox="30 10 180 192" aria-hidden="true"><path d="M86 16Q95.4 110.6 134 120Q95.4 129.4 86 196Q76.6 129.4 38 120Q76.6 110.6 86 16Z" fill="#FF8A00" fill-opacity=".18"/><path d="M118 16Q127.4 110.6 166 120Q127.4 129.4 118 196Q108.6 129.4 70 120Q108.6 110.6 118 16Z" fill="#FF8A00" fill-opacity=".4"/><path d="M154 16Q163.4 110.6 202 120Q163.4 129.4 154 196Q144.6 129.4 106 120Q144.6 110.6 154 16Z" fill="#EFECE4"/></svg><span>visualise.winning</span></a>
+<span class="keys">Press <kbd>C</kbd> to watch this site through an old TV.</span>
+<span>© 2026 visualise.winning</span>
+</footer>
+<div id="cur" aria-hidden="true"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+// wordmark letters rise one by one
+const w=$('#word');
+let k=0;w.innerHTML=['visualise.','winning'].map(g=>`<span class="g">${[...g].map(c=>`<span class="${c==='.'?'dot':''}" style="animation-delay:${.15+(k++)*.035}s">${c}</span>`).join('')}</span>`).join('<wbr>');
+
+// marquee of activity stamps
+const acts=[['RUN','#FF8A00','25.00','KM','Distance · Pace · Time'],['WALK','#E3B53C','3.10','KM','Distance · Pace · Time'],['STRENGTH','#E8432E','45','MIN','Time · Avg HR · Calories'],['RIDE','#6F89FF','32.40','KM','Distance · Speed · Time'],['HIKE','#7BAA5E','12.60','KM','Distance · Pace · Time'],['WORKOUT','#A9ADB4','40','MIN','Time · Avg HR · Calories'],['SWIM','#3FB4C6','1,500','M','Distance · Pace · Time'],['YOGA','#A98BDB','60','MIN','Time · Avg HR · Calories'],['HIIT','#FF6F9C','30','MIN','Time · Avg HR · Calories'],['PILATES','#CDA67F','50','MIN','Time · Avg HR · Calories']];
+const m=acts.map(a=>`<span>${a[0]}</span>`).join('');
+$('#marq').innerHTML=m+m+m+m;
+$('#boxes').innerHTML=acts.map(a=>`<div class="box" tabindex="0" style="--ink2:${a[1]}"><span class="stamp" style="background:${a[1]}">${a[0]}</span><span class="big">${a[2]} <small>${a[3]}</small></span><span class="rows">${a[4]}</span></div>`).join('');
+
+// hero Story cycles through the looks
+const looks=[['Heat Bloom','a/sticker-heat-bloom.webp',0],['Cybersigil','a/sticker-cybersigil.webp',0],['CRT','a/look-crt-green.webp',1],['Hero Entrance','a/look-hero-entrance.webp',1]];
+const sImg=$('#storyimg'), sName=$('#lookname'), bars=$$('.storybar b');
+let li=0, t0=performance.now(); const DUR=5200;
+looks.forEach(l=>{const i=new Image();i.src=l[1]});
+function story(now){
+  const p=Math.min(1,(now-t0)/DUR);
+  bars.forEach((b,i)=>b.style.width=(i<li?100:i===li?p*100:0)+'%');
+  if(p>=1){li=(li+1)%looks.length;t0=now;sImg.style.opacity=0;setTimeout(()=>{sImg.src=looks[li][1];sImg.classList.toggle('full',!!looks[li][2]);sName.textContent=looks[li][0];sImg.alt=looks[li][0]+' overlay';sImg.style.opacity=1},250)}
+  if(!still)requestAnimationFrame(story);
+}
+requestAnimationFrame(story);
+
+// CRT colour options
+const crt=[['Full colour','full-colour','linear-gradient(90deg,#ff3b2e 0 33%,#3fd07a 33% 66%,#4b6bff 66%)'],['Green screen','green','#5aff82'],['Red screen','red','#ff2c1e'],['Amber screen','amber','#ffaa3c'],['Worn TV','worn-tv','linear-gradient(135deg,#c9ccd3,#6f7480)']];
+const sw=$('#crtsw');
+sw.innerHTML=crt.map((c,i)=>`<button aria-label="CRT ${c[0]}" aria-pressed="${i===0}" style="background:${c[2]}" data-i="${i}"></button>`).join('');
+sw.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=crt[+b.dataset.i];$('#crtimg').src='a/look-crt-'+c[1]+'.webp';$('#crtimg').alt='CRT: stats and route on an old box TV, '+c[0].toLowerCase();$$('#crtsw button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+
+// 3D tilt + shine on look cards and the hero phone
+function tilt(el,max){
+  el.addEventListener('pointermove',e=>{if(!fine||still)return;const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;el.style.transform=`rotateY(${(x-.5)*max}deg) rotateX(${(.5-y)*max}deg) translateZ(0)`;el.style.setProperty('--mx',x*100+'%');el.style.setProperty('--my',y*100+'%')});
+  el.addEventListener('pointerleave',()=>el.style.transform='');
+}
+$$('.tilt').forEach(el=>tilt(el,14));
+const ph=$('#phone');
+addEventListener('pointermove',e=>{if(!fine||still)return;const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;ph.style.transform=`perspective(1000px) rotateY(${x*-18}deg) rotateX(${y*12}deg)`});
+
+// magnetic buttons
+$$('.mag').forEach(b=>{
+  b.addEventListener('pointermove',e=>{if(!fine||still)return;const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});
+  b.addEventListener('pointerleave',()=>b.style.transform='');
+});
+
+// cursor
+const cur=$('#cur');let cx=-100,cy=-100,tx=-100,ty=-100;
+addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;cur.classList.toggle('big',!!e.target.closest('a,button,.dr,.look'))});
+(function loop(){cx+=(tx-cx)*.22;cy+=(ty-cy)*.22;cur.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(loop)})();
+
+// nav + progress
+const nav=$('#nav'),bar=$('#bar');
+addEventListener('scroll',()=>{const h=document.documentElement;nav.classList.toggle('solid',h.scrollTop>40);bar.style.width=(h.scrollTop/(h.scrollHeight-innerHeight)*100)+'%'},{passive:true});
+
+// CRT mode easter egg
+addEventListener('keydown',e=>{if((e.key==='c'||e.key==='C')&&!e.metaKey&&!e.ctrlKey&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))document.body.classList.toggle('crt')});
+
+// editor: draggable stickers
+const sig=[['Spear','spear'],['Halo','halo'],['Fork','fork'],['Moon','moon']];
+const canvas=$('#canvas');
+const stickers={stats:$('#d-stats')};
+let z=10;
+function drag(el){
+  let sx,sy,ox,oy,id=null;
+  el.addEventListener('pointerdown',e=>{id=e.pointerId;el.setPointerCapture(id);el.classList.add('grab');el.style.zIndex=++z;const r=canvas.getBoundingClientRect();sx=e.clientX;sy=e.clientY;ox=el.offsetLeft;oy=el.offsetTop;e.preventDefault()});
+  el.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;const W=canvas.clientWidth,H=canvas.clientHeight;let x=ox+e.clientX-sx,y=oy+e.clientY-sy;x=Math.max(-el.offsetWidth*.6,Math.min(W-el.offsetWidth*.4,x));y=Math.max(-el.offsetHeight*.6,Math.min(H-el.offsetHeight*.4,y));el.style.left=x+'px';el.style.top=y+'px'});
+  const up=()=>{id=null;el.classList.remove('grab')};
+  el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+}
+drag(stickers.stats);
+const tray=$('#tray');
+tray.innerHTML=sig.map(s=>`<button aria-pressed="false" data-k="${s[1]}"><img src="a/sigil-${s[1]}.webp" alt="">+ ${s[0]}</button>`).join('');
+const spots={spear:[-4,62],halo:[56,4],fork:[52,58],moon:[2,4]};
+function toggleSigil(k,b){
+  if(stickers[k]){stickers[k].remove();delete stickers[k];b.setAttribute('aria-pressed','false');b.lastChild.textContent='+ '+b.textContent.replace(/^[+✓] /,'');return}
+  const d=document.createElement('div');d.className='dr';d.style.width='42%';d.style.left=spots[k][0]+'%';d.style.top=spots[k][1]+'%';d.style.zIndex=++z;
+  d.innerHTML=`<img src="a/sigil-${k}.webp" alt="${k} chrome sigil, drag to move">`;canvas.appendChild(d);drag(d);stickers[k]=d;
+  b.setAttribute('aria-pressed','true');
+}
+tray.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,name=sig.find(s=>s[1]===k)[0];toggleSigil(k,b);b.lastChild.textContent=(stickers[k]?'✓ ':'+ ')+name});
+tray.querySelector('[data-k=spear]').click();
+
+const stats=[['Distance',1],['Pace',1],['Time',1],['Heart rate',0],['Route',1]];
+const sc=$('#statchips');
+sc.innerHTML=stats.map((s,i)=>`<button aria-pressed="${!!s[1]}" data-i="${i}">${s[0]}</button>`).join('');
+sc.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);const any=$$('#statchips [aria-pressed=true]').length;stickers.stats.style.opacity=any?1:0;stickers.stats.style.pointerEvents=any?'':'none'});
+
+// hero heat field (WebGL)
+const cv=$('#heat'),gl=cv.getContext('webgl',{antialias:false,premultipliedAlpha:false});
+if(gl&&!still){
+  const vs=`attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
+  const fs=`precision mediump float;uniform vec2 r;uniform float t;uniform vec2 m;uniform float s;
+  float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+  float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+  float fb(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p*=2.03;a*=.5;}return v;}
+  vec3 pal(float x){x=clamp(x,0.,1.);
+    vec3 c=mix(vec3(.047,.047,.051),vec3(.11,.13,.38),smoothstep(.0,.3,x));
+    c=mix(c,vec3(.91,.26,.18),smoothstep(.3,.58,x));
+    c=mix(c,vec3(1.,.54,0.),smoothstep(.58,.8,x));
+    return mix(c,vec3(.94,.93,.89),smoothstep(.86,1.,x));}
+  void main(){vec2 uv=gl_FragCoord.xy/r;vec2 q=uv*vec2(r.x/r.y,1.)*2.2;
+    vec2 w=vec2(fb(q+t*.07),fb(q+vec2(5.2,1.3)-t*.05));
+    float f=fb(q+2.4*w+vec2(0.,-s*1.5));
+    vec2 mm=m*vec2(r.x/r.y,1.)*2.2;float d=length(q-mm);
+    float bloom=.75*exp(-d*d*1.4)+.25*exp(-d*d*.2);
+    float x=f*.72+bloom*.65-.18+.08*sin(t*.6+q.y*3.);
+    vec3 c=pal(x);
+    float scan=.94+.06*sin(gl_FragCoord.y*1.2);
+    float v=smoothstep(1.25,.25,length(uv-vec2(.6,.45)));
+    gl_FragColor=vec4(c*scan*mix(.35,1.,v),1.);}`;
+  const sh=(type,src)=>{const o=gl.createShader(type);gl.shaderSource(o,src);gl.compileShader(o);return o};
+  const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
+  const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  const U=k=>gl.getUniformLocation(pr,k),ur=U('r'),ut=U('t'),um=U('m'),us=U('s');
+  let mx=.7,my=.55,gx=.7,gy=.55,vis=true;
+  const io=new IntersectionObserver(es=>vis=es[0].isIntersecting);io.observe(cv);
+  addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();gx=(e.clientX-r.left)/r.width;gy=1-(e.clientY-r.top)/r.height});
+  function size(){const d=Math.min(devicePixelRatio,1.5)*.5;cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d;gl.viewport(0,0,cv.width,cv.height)}
+  const ro=new ResizeObserver(size);ro.observe(cv);
+  const start=performance.now();
+  (function frame(now){requestAnimationFrame(frame);if(!vis)return;mx+=(gx-mx)*.06;my+=(gy-my)*.06;
+    gl.uniform2f(ur,cv.width,cv.height);gl.uniform1f(ut,(now-start)/1000);gl.uniform2f(um,mx,my);gl.uniform1f(us,scrollY/innerHeight);gl.drawArrays(gl.TRIANGLES,0,3)})(start);
+}
+}
+</script>
+</body>
+</html>
